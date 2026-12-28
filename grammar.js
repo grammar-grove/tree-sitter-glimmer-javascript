@@ -1,6 +1,6 @@
 "use strict";
 
-const JavaScript = require("tree-sitter-javascript/grammar");
+const JavaScript = require("./grammar/javascript.js");
 
 function noJSX(obj) {
   if (!obj) return;
@@ -62,11 +62,7 @@ module.exports = grammar(JavaScript, {
      *         https://github.com/emberjs/rfcs/
      */
     glimmer_template: ($) =>
-      seq(
-        field("open_tag", $.glimmer_opening_tag),
-        optional($.raw_text),
-        field("close_tag", $.glimmer_closing_tag),
-      ),
+      seq(field("open_tag", $.glimmer_opening_tag), optional($.raw_text), field("close_tag", $.glimmer_closing_tag)),
 
     glimmer_opening_tag: ($) => seq("<", $.glimmer_template_tag_name, ">"),
     glimmer_closing_tag: ($) => seq("</", $.glimmer_template_tag_name, ">"),
@@ -89,9 +85,7 @@ module.exports = grammar(JavaScript, {
           // glimmer stuff is already in the upstream javascript grammar,
           // but they want to remove it.
           // So as a transitional step, I'll pretend it's already removed here.
-          return (
-            member.name !== "_jsx_element" && !member.name.includes("glimmer")
-          );
+          return member.name !== "_jsx_element" && !member.name.includes("glimmer");
         }),
         $.glimmer_template,
       ];

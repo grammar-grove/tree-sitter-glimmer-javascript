@@ -1,32 +1,27 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "glimmer-javascript",
       "camelcase": "GlimmerJavascript",
       "scope": "source.gjs",
-      "path": "./",
-      "file-types": [
-        "gjs",
-        "javascript.glimmer"
-      ],
+      "path": ".",
+      "external-files": ["grammar/javascript.js", "src/tree-sitter-javascript/scanner.h"],
+      "file-types": ["gjs", "javascript.glimmer"],
       "highlights": [
-        "queries/highlights.scm",
-        "node_modules/tree-sitter-javascript/queries/highlights.scm"
+        "queries/glimmer_javascript/highlights.scm",
+        "queries/javascript/highlights.scm",
+        "queries/javascript/highlights-params.scm"
       ],
-      "injections": "node_modules/tree-sitter-javascript/queries/injections.scm",
-      "locals": [
-        "queries/locals.scm",
-        "node_modules/tree-sitter-javascript/queries/locals.scm"
-      ],
-      "tags": [
-        "queries/tags.scm",
-        "node_modules/tree-sitter-javascript/queries/tags.scm"
-      ],
+      "injections": ["queries/glimmer_javascript/injections.scm", "queries/javascript/injections.scm"],
+      "locals": ["queries/glimmer_javascript/locals.scm", "queries/javascript/locals.scm"],
+      "tags": ["queries/glimmer_javascript/tags.scm", "queries/javascript/tags.scm"],
+      "indents": "queries/glimmer_javascript/indents.scm",
       "injection-regex": "^(gjs|glimmer-js)$"
     }
   ],
   "metadata": {
-    "version": "0.0.3",
+    "version": "0.1.0",
     "license": "MIT",
     "description": "Glimmer-flavored JavaScript grammar for tree-sitter",
     "authors": [
@@ -35,15 +30,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/NullVoxPopuli/tree-sitter-glimmer-javascript"
+      "repository": "https://github.com/grammar-grove/tree-sitter-glimmer-javascript"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true
   }
 }
